@@ -1,26 +1,39 @@
 @import "tailwindcss";
+/* globals.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    padding: 0;
+    margin: 0; /* fix: previously you had margin: 10, which isn't valid */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+        Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", sans-serif;
+    background-color: #f3f4f6; /* gray-100 from Tailwind for body bg */
+}
+
+/* Optional: make inputs smoother */
+input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.5); /* mimic Tailwind focus:ring-blue-500 */
+}
+
+/* Optional: button hover animation */
+button {
+    transition: all 0.2s ease-in-out;
+}
+
+/* Optional: small responsive tweaks */
+@media (max-width: 640px) {
+    form {
+        padding: 2rem; /* smaller padding on mobile */
+    }
+}
+
+/* Optional: make inputs smaller on mobile */
+@media (max-width: 640px) {
+    input {
+        padding: 0.5rem; /* smaller padding on mobile */
+    }
 }
